@@ -6,8 +6,9 @@ print("Chatbot online. Type 'exit' to quit.\n")
 
 while True:
     # Getting user input
-    user_input = input("You: ")
+    user_input = input("You: ").strip()
     if user_input.lower() == "exit":
+        print("Chatbot offline.")
         break
 
     # Sending into thinking.py and getting response

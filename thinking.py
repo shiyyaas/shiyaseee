@@ -3,25 +3,21 @@
 # Configurations
 from dotenv import load_dotenv
 load_dotenv()
-import os
-import openai
-from config import MODEL_NAME, TEMPERATURE, MAX_TOKENS, SYSTEM_PROMPT
-openai.api_key = os.getenv("OPENAI_API_KEY")
+from openai import OpenAI
+from config import MODEL_NAME, SYSTEM_PROMPT
+# Client automatically reads OPENAI_API_KEY from environment
+client = OpenAI()
 
 def get_response(user_input):
     # Sending it to model
-    response = openai.ChatCompletion.create(
+    response = client.responses.create(
         model=MODEL_NAME,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_input}
-        ],
-        temperature=TEMPERATURE,
-        max_tokens=MAX_TOKENS
+        instructions=SYSTEM_PROMPT,
+        input=user_input,
     )
 
     # Getting response
-    reply = response.choices[0].message.content.strip()
+    reply = response.output_text
 
-    # Sending it to main.py
+    # Sending it back to main.py
     return reply
