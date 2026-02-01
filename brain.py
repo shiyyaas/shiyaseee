@@ -1,4 +1,7 @@
 # brain.py
+
+from config import OPENAI_API_KEY
+
 import openai
 import os
 
