@@ -1,2 +1,4 @@
-# dependances needed 
-openai
+# dependances needed
+
+openai # for model 
+python-dotenv # for api key authentication
