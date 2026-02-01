@@ -1,0 +1,2 @@
+# dependances needed 
+openai
