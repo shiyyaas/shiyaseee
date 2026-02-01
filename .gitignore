@@ -1,2 +1,7 @@
 # Don't commit these files
+
+# for api key safty
 .env
+
+# virtual enviornment
+venv
